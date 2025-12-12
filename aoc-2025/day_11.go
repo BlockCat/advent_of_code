@@ -63,33 +63,9 @@ func d11preprocess(input string) D11Input {
 
 func d11ex1(input D11Input) int {
 
-	cache := make(map[string]int)
+	cache := make(map[D11Entry]int)
 
-	return dfs(input, "you", cache)
-}
-
-func dfs(input D11Input, part string, cache map[string]int) int {
-
-	if part == "out" {
-		return 1
-	}
-
-	s, h := cache[part]
-	if h {
-		return s
-	}
-
-	sum := 0
-
-	outputs, _ := input[Device(part)]
-
-	for _, f := range outputs {
-		sum += dfs(input, f, cache)
-	}
-
-	cache[part] = sum
-
-	return sum
+	return dfs2(input, "you", cache, true, true)
 }
 
 func dfs2(input D11Input, part string, cache map[D11Entry]int, dac, fft bool) int {
